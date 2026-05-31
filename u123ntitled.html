@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sana, My Eternal Muse ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #4b1d52 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* --- GATEWAY SCREEN --- */
+        #gateway-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a0b2e 0%, #4b1d52 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .gateway-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .gateway-card h1 {
+            color: #ffb7b2;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .gateway-card p {
+            color: #d1d1d1;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        #gateway-wrapper input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 183, 178, 0.3);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        #gateway-wrapper input:focus {
+            border-color: #ffb7b2;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #gateway-wrapper button {
+            background: linear-gradient(45deg, #d81b60, #ff4081);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+        }
+
+        #gateway-wrapper button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.6);
+        }
+
+        #errorMessage {
+            color: #ff5252;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* --- MAIN CONTENT SURPRISE --- */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Scroll Animation Classes */
+        .hidden-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .show-scroll {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Panel 1: The Birthday Wish */
+        #birthday {
+            position: relative;
+        }
+
+        .bday-title {
+            font-size: 5rem;
+            background: -webkit-linear-gradient(45deg, #ff9a9e, #fecfef, #ffb7b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0px 0px 20px rgba(255, 154, 158, 0.3);
+            line-height: 1.2;
+        }
+
+        .bday-date {
+            font-size: 2rem;
+            color: #fecfef;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .bday-text {
+            max-width: 600px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            font-style: italic;
+        }
+
+        /* Panel 2: The Heart / Memories */
+        #memory {
+            background: radial-gradient(circle at center, rgba(75, 29, 82, 0.5) 0%, transparent 70%);
+        }
+
+        .frame-container {
+            position: relative;
+            padding: 15px;
+            background: linear-gradient(45deg, #d81b60, #ffb7b2, #fecfef);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(216, 27, 96, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .frame-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .muse-title {
+            font-size: 3rem;
+            color: #ffb7b2;
+            margin-bottom: 15px;
+        }
+
+        /* Panel 3: Declarations */
+        .glass-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .glass-card h2 {
+            color: #ff9a9e;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .glass-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #dcdcdc;
+        }
+
+        /* Floating Particles (Stars/Hearts) */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Playfair Display', serif;
+            color: #ffb7b2;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .bday-title { font-size: 3.5rem; }
+            .muse-title { font-size: 2.5rem; }
+            .glass-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gateway-wrapper">
+        <div class="gateway-card">
+            <h1>Security Check 🔒</h1>
+            <p>To enter this special universe, you must answer one question:</p>
+            <p style="color: #ff9a9e; font-weight: 600; font-size: 1.2rem; margin-bottom: 20px;">What is the name of Faizi's girlfriend?</p>
+            <input type="text" id="gfName" placeholder="Enter her name..." autocomplete="off">
+            <br>
+            <button onclick="checkName()">Unlock the Universe</button>
+            <p id="errorMessage">That's not right! Try again.</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <section id="birthday" class="hidden-scroll">
+            <h1 class="bday-title">Happy<br>Birthday, Sana!</h1>
+            <h2 class="bday-date">JUNE 1ST</h2>
+            <p class="bday-text">"To the girl who holds the stars in her eyes and my heart in her hands. Welcome to a little universe I built just for you."</p>
+            <br><br>
+            <p style="font-size: 0.9rem; color: #aaa; letter-spacing: 2px;">(SCROLL DOWN ↓)</p>
+        </section>
+
+        <section id="memory" class="hidden-scroll">
+            <h2 class="muse-title">My Eternal Muse</h2>
+            <div class="frame-container">
+                <img src="https://i.ibb.co/kFbBbgz/file-0000000072187206a68f279ceb8f7538.png" alt="Faizi and Sana">
+            </div>
+            <p style="max-width: 600px; font-size: 1.1rem; line-height: 1.8; color: #e0e0e0;">Every picture tells a story, but ours is my absolute favorite. Looking at you is like looking at a dream that finally came true.</p>
+        </section>
+
+        <section id="promises">
+            <div class="glass-cards-container">
+                
+                <div class="glass-card hidden-scroll">
+                    <h2>Why I Love You</h2>
+                    <p>It's in the way you smile, the kindness in your heart, and the warmth you bring to my life. You make the good days incredible, and the hard days bearable. Loving you is the easiest thing I've ever done.</p>
+                </div>
+
+                <div class="glass-card hidden-scroll">
+                    <h2>My Promise</h2>
+                    <p>On your special day, I promise to always be your biggest supporter, your safe haven, and your best friend. I promise to keep making new memories with you, today, tomorrow, and always.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            Faizi's Love, Forever Yours.
+        </footer>
+    </div>
+
+    <script>
+        // GATEWAY LOGIC
+        function checkName() {
+            const inputName = document.getElementById('gfName').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('errorMessage');
+            const gatewayWrapper = document.getElementById('gateway-wrapper');
+            const mainContent = document.getElementById('main-content');
+            
+            if (inputName === 'sana') {
+                // Fade out gateway
+                gatewayWrapper.style.opacity = '0';
+                setTimeout(() => {
+                    gatewayWrapper.style.display = 'none';
+                    // Show main content and fade in
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        startMagic(); // Start particles and scroll spy
+                    }, 100);
+                }, 1000);
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('gfName').value = ''; 
+            }
+        }
+
+        // Allow "Enter" key
+        document.getElementById("gfName").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkName();
+            }
+        });
+
+        // MAGIC EFFECTS LOGIC
+        function startMagic() {
+            createParticles();
+            initScrollSpy();
+        }
+
+        // 1. Create floating glowing stars/hearts
+        function createParticles() {
+            const symbols = ['✨', '💖', '⭐', '💫'];
+            const container = document.body;
+
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Random styles
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                const duration = Math.random() * 5 + 5; // 5 to 10 seconds
+                particle.style.animation = `floatUp ${duration}s linear forwards`;
+                
+                container.appendChild(particle);
+                
+                // Cleanup
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000);
+            }, 400); // New particle every 400ms
+        }
+
+        // 2. Scroll Animation Observer (Makes things fade in smoothly as you scroll)
+        function initScrollSpy() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show-scroll');
+                    }
+                });
+            }, { threshold: 0.1 }); // Triggers when 10% of the element is visible
+
+            const hiddenElements = document.querySelectorAll('.hidden-scroll');
+            hiddenElements.forEach((el) => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
